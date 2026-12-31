@@ -46,7 +46,7 @@ async function getCatalog() {
         const type = /^\/pelicula(?:1080|4k)\//i.test(path) ? "movie" :
           /^\/serie\//i.test(path) ? "series" : null;
         if (!type) return;
-        current = { href: absolute, path, type, title: "", poster: "" };
+        current = { href: absolute, path, type, title: "", poster: "", alt: "" };
         el.onEndTag(() => {
           if (!current) return;
           const title = current.title.replace(/\s+/g, " ").trim();
@@ -69,7 +69,7 @@ async function getCatalog() {
       element(el) {
         if (!current) return;
         const src = el.getAttribute("src") || el.getAttribute("data-src") || el.getAttribute("data-lazy-src");
-        if (src) { try { current.poster = new URL(src, BASE).href; } catch {} }
+        if (src) { try { current.poster = new URL(src, BASE).href; } catch {} }\n        const alt = el.getAttribute("alt");\n        if (alt) current.alt = alt.trim();
       }
     });
 
