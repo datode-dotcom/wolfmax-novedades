@@ -49,7 +49,8 @@ async function getCatalog() {
         current = { href: absolute, path, type, title: "", poster: "", alt: "" };
         el.onEndTag(() => {
           if (!current) return;
-          const title = current.title.replace(/\s+/g, " ").trim();
+          const rawTitle = (current.alt || current.title).replace(/\s+/g, " ").trim();
+          const title = rawTitle.replace(/^(?:(?:1080p|720p|4k|2160p)\s*)+(?:(?:19|20)\d{2}\s*)?/i, "").trim() || rawTitle;
           const id = "wolfmax:" + current.path.replace(/\/$/, "").replace(/[^a-zA-Z0-9:_-]/g, "-");
           if (title && !seen.has(id)) {
             seen.add(id);
@@ -69,7 +70,9 @@ async function getCatalog() {
       element(el) {
         if (!current) return;
         const src = el.getAttribute("src") || el.getAttribute("data-src") || el.getAttribute("data-lazy-src");
-        if (src) { try { current.poster = new URL(src, BASE).href; } catch {} }\n        const alt = el.getAttribute("alt");\n        if (alt) current.alt = alt.trim();
+        if (src) { try { current.poster = new URL(src, BASE).href; } catch {} }
+        const alt = el.getAttribute("alt");
+        if (alt) current.alt = alt.trim();
       }
     });
 
