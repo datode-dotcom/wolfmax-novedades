@@ -103,7 +103,9 @@ export default {
     if (match) {
       try {
         const items = await getCatalog();
-        return json({ metas: items.filter(item => item.type === match[1]).slice(0, 100) });
+        const skip = Math.max(0, Number.parseInt(url.searchParams.get("skip") || "0", 10) || 0);
+        const catalogItems = items.filter(item => item.type === match[1]);
+        return json({ metas: catalogItems.slice(skip, skip + 100) });
       } catch {
         return json({ metas: [], error: "No se pudo consultar el catálogo público de Wolfmax4K." }, 502);
       }
